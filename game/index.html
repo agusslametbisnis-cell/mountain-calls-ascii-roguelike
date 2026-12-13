@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0b0f14; color: #d7e3ee;
+         font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+         display: flex; align-items: center; justify-content: center; }
+  #wrap { width: 1240px; max-width: 99vw; padding: 6px 12px 8px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 23px; margin: 0 0 2px; letter-spacing: .04em; color: #ffd479; }
+  h1 .peak { color: #8fd0ff; }
+  #sub { font-size: 12.5px; color: #9db4c8; margin: 0 0 6px; }
+  #seedbox { font-size: 12.5px; color: #9db4c8; white-space: nowrap; }
+  #seedbox b { color: #ffd479; }
+  main { display: grid; grid-template-columns: 748px 1fr; gap: 10px; }
+  #mapbox { background: #101820; border: 2px solid #35506b; border-radius: 8px; padding: 7px 10px; }
+  #regiontitle { font-size: 15px; font-weight: 700; color: #8fd0ff; margin-bottom: 3px; }
+  #map { margin: 0; font-size: 23px; line-height: 1.32; letter-spacing: 3.5px; white-space: pre; }
+  #legend { font-size: 11.5px; color: #9db4c8; margin-top: 5px; line-height: 1.45; }
+  aside { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .panel { background: #101820; border: 2px solid #35506b; border-radius: 8px; padding: 7px 11px; }
+  .panel h2 { font-size: 12px; margin: 0 0 4px; letter-spacing: .14em; color: #ffd479; }
+  .panel p { margin: 2px 0; font-size: 13px; line-height: 1.38; }
+  #passmap { margin: 0; font-size: 15px; line-height: 1.2; white-space: pre; color: #cfe3f5; }
+  #tactics { border-color: #b3543f; background: #1d1416; }
+  #tactics h2 { color: #ff9d7a; }
+  #tactics p { font-size: 13px; }
+  .key { background: #26384c; border: 1px solid #4a6a8c; border-bottom-width: 3px;
+         border-radius: 4px; padding: 0 6px; color: #fff; font-weight: 700; }
+  #log p { font-size: 12.5px; color: #b9cbdd; }
+  #log p:first-of-type { color: #fff; }
+  #banner { display: none; border-color: #ffd479; background: #221c0e; }
+  #banner h2 { color: #ffd479; font-size: 17px; }
+  footer { font-size: 11.5px; color: #7e95ab; margin-top: 7px; display: flex;
+           justify-content: space-between; gap: 16px; }
+  .hp { color: #ff8f8f; font-weight: 700; }
+  .good { color: #9fe8a9; } .warn { color: #ffd479; } .bad { color: #ff9d7a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div>
+      <h1><span class="peak">/\_/\</span> WHEN THE MOUNTAIN CALLS</h1>
+      <p id="sub">An original ASCII roguelike — nine seeded regions, one @, one quest, and a pass that changes behind you.</p>
+    </div>
+    <div id="seedbox">seed <b id="seed">—</b> · turn <b id="turn">0</b><br><span class="key">N</span> new seed</div>
+  </header>
+  <main>
+    <section id="mapbox" aria-label="ASCII map">
+      <div id="regiontitle">Region 1 of 9</div>
+      <pre id="map"></pre>
+      <div id="legend"></div>
+    </section>
+    <aside>
+      <section class="panel" id="questpanel"><h2>QUEST · CLUE · GEAR</h2><div id="quest"></div></section>
+      <section class="panel" id="tactics"><h2>⚠ ORDINARY ENCOUNTER — YOUR CHOICE</h2><div id="tacticbody"></div></section>
+      <section class="panel"><h2>THE PASS — 9 CONNECTED REGIONS</h2><pre id="passmap"></pre></section>
+      <section class="panel" id="banner"><h2 id="bannertitle"></h2><div id="bannerbody"></div></section>
+      <section class="panel" id="logpanel"><h2>LOG</h2><div id="log"></div></section>
+    </aside>
+  </main>
+  <footer>
+    <span>Move <span class="key">←↑↓→</span>/<span class="key">WASD</span> · bump = attack · <span class="key">B</span> brace · <span class="key">T</span> stone · <span class="key">F</span> gear trick · <span class="key">.</span> wait · <span class="key">R</span> restart</span>
+    <span>Credits: original ASCII art &amp; code; no external asset packs used.</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
